@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Pédagogique - Course de Durée - EPS Maroc 2007</title>
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #e9f2fa;
+            --accent-color: #d32f2f;
+            --light-color: #f8f9fa;
+            --dark-color: #333;
+            --border-color: #ddd;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), #1a3a7a);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            font-size: 1.8rem;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+        
+        .section h3 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .section-content {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .info-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .duration-display {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .duration-bar {
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .duration-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        tr:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .criteria-status {
+            display: flex;
+            align-items: center;
+        }
+        
+        .status-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .not-acquired {
+            background-color: var(--accent-color);
+        }
+        
+        .in-progress {
+            background-color: var(--warning-color);
+        }
+        
+        .acquired {
+            background-color: var(--success-color);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            background-color: #1a3a7a;
+            transform: scale(1.05);
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        #resetBtn {
+            background-color: #6c757d;
+        }
+        
+        #resetBtn:hover {
+            background-color: #545b62;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .timer-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            background-color: var(--light-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .timer-active {
+            display: block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(44, 90, 160, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(44, 90, 160, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(44, 90, 160, 0); }
+        }
+        
+        .progress-container {
+            margin-top: 20px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>FICHE PÉDAGOGIQUE – COURSE DE DURÉE</h1>
+        <p class="subtitle">Discipline : Éducation Physique et Sportive • Niveau : Cycle 2 / Cycle 3 • Durée : 60 minutes</p>
+        <p class="subtitle">Référence : Orientations pédagogiques EPS 2007 – Maroc</p>
+    </header>
+    
+    <div class="main-container">
+        <div class="left-column">
+            <div class="card">
+                <h2><i class="fas fa-bullseye"></i> Objectifs pédagogiques</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>Développer l'endurance générale.</li>
+                        <li>Apprendre à gérer l'effort et la respiration.</li>
+                        <li>Respecter les règles de sécurité et coopérer.</li>
+                    </ul>
+                </div>
+                
+                <h2><i class="fas fa-clock"></i> Durée des phases</h2>
+                <div class="section">
+                    <div class="duration-display">
+                        <span>Accueil et mise en situation</span>
+                        <span>5 min</span>
+                    </div>
+                    <div class="duration-bar">
+                        <div class="duration-fill" id="phase1" style="width: 8.33%"></div>
+                    </div>
+                    
+                    <div class="duration-display">
+                        <span>Échauffement</span>
+                        <span>10 min</span>
+                    </div>
+                    <div class="duration-bar">
+                        <div class="duration-fill" id="phase2" style="width: 16.67%"></div>
+                    </div>
+                    
+                    <div class="duration-display">
+                        <span>Phase principale : Course de durée</span>
+                        <span>30 min</span>
+                    </div>
+                    <div class="duration-bar">
+                        <div class="duration-fill" id="phase3" style="width: 50%"></div>
+                    </div>
+                    
+                    <div class="duration-display">
+                        <span>Retour au calme</span>
+                        <span>8 min</span>
+                    </div>
+                    <div class="duration-bar">
+                        <div class="duration-fill" id="phase4" style="width: 13.33%"></div>
+                    </div>
+                    
+                    <div class="duration-display">
+                        <span>Évaluation et bilan</span>
+                        <span>7 min</span>
+                    </div>
+                    <div class="duration-bar">
+                        <div class="duration-fill" id="phase5" style="width: 11.67%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Progression de la séance</span>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="total-progress"></div>
+                    </div>
+                </div>
+                
+                <div class="timer-display" id="timerDisplay">
+                    <i class="fas fa-hourglass-half"></i> 
+                    Temps écoulé : <span id="timerValue">00:00</span>
+                </div>
+                
+                <div class="controls">
+                    <button id="startBtn">
+                        <i class="fas fa-play"></i> Démarrer la séance
+                    </button>
+                    <button id="resetBtn">
+                        <i class="fas fa-redo"></i> Réinitialiser
+                    </button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-clipboard-check"></i> Évaluation des critères</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critères</th>
+                            <th>Non acquis</th>
+                            <th>En cours</th>
+                            <th>Acquis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rythme constant</td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon not-acquired" data-criterion="rythme" data-value="non-acquis"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon in-progress" data-criterion="rythme" data-value="en-cours"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon acquired" data-criterion="rythme" data-value="acquis"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Respiration maîtrisée</td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon not-acquired" data-criterion="respiration" data-value="non-acquis"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon in-progress" data-criterion="respiration" data-value="en-cours"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon acquired" data-criterion="respiration" data-value="acquis"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Respect des consignes</td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon not-acquired" data-criterion="consignes" data-value="non-acquis"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon in-progress" data-criterion="consignes" data-value="en-cours"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon acquired" data-criterion="consignes" data-value="acquis"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Esprit coopératif</td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon not-acquired" data-criterion="cooperation" data-value="non-acquis"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon in-progress" data-criterion="cooperation" data-value="en-cours"></div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="criteria-status">
+                                    <div class="status-icon acquired" data-criterion="cooperation" data-value="acquis"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 15px; font-style: italic; text-align: center;">
+                    Cliquez sur les cercles pour évaluer les critères
+                </p>
+            </div>
+        </div>
+        
+        <div class="right-column">
+            <div class="card">
+                <h2><i class="fas fa-running"></i> Déroulement de la séance</h2>
+                
+                <div class="section">
+                    <h3><i class="fas fa-door-open"></i> 1. Accueil et mise en situation (5 min)</h3>
+                    <div class="section-content">
+                        Présentation des objectifs, rappel des règles de sécurité et organisation du travail.
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3><i class="fas fa-fire"></i> 2. Échauffement (10 min)</h3>
+                    <div class="section-content">
+                        Mobilisation articulaire suivie d'un trot progressif et jeux dynamiques.
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3><i class="fas fa-tachometer-alt"></i> 3. Phase principale : Course de durée (30 min)</h3>
+                    <div class="section-content">
+                        Course continue de 10 à 20 minutes selon le niveau, avec gestion du rythme et pause active.
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Cycle 2</strong>
+                                <span>10-15 min de course</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Cycle 3</strong>
+                                <span>15-20 min de course</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Gestion</strong>
+                                <span>Rythme adapté, respiration</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Pause</strong>
+                                <span>Active (marche)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3><i class="fas fa-wind"></i> 4. Retour au calme (8 min)</h3>
+                    <div class="section-content">
+                        Marche lente et étirements doux des principaux groupes musculaires.
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3><i class="fas fa-chart-line"></i> 5. Évaluation et bilan (7 min)</h3>
+                    <div class="section-content">
+                        Auto-évaluation, échanges oraux et observation du maintien de l'effort.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-info-circle"></i> Informations pédagogiques</h2>
+                <div class="section-content">
+                    <p>Cette fiche pédagogique suit les <strong>Orientations pédagogiques EPS 2007 du Maroc</strong> pour l'enseignement de la course de durée en éducation physique et sportive.</p>
+                    
+                    <div class="info-grid" style="margin-top: 15px;">
+                        <div class="info-item">
+                            <strong>Public</strong>
+                            <span>Élèves du primaire (Cycle 2 et 3)</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Durée totale</strong>
+                            <span>60 minutes</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Matériel</strong>
+                            <span>Chronomètre, plots, sifflet</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Sécurité</strong>
+                            <span>Échauffement obligatoire, hydratation</span>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background-color: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                        <strong><i class="fas fa-exclamation-triangle"></i> Consignes de sécurité importantes :</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Vérifier l'état de santé des élèves avant la séance</li>
+                            <li>S'assurer que le terrain est dégagé et sécurisé</li>
+                            <li>Prévoir des pauses d'hydratation régulières</li>
+                            <li>Adapter l'intensité en fonction des capacités individuelles</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Fiche pédagogique EPS Maroc 2007 - Course de durée - Conversion interactive en HTML/CSS/JS</p>
+        <p>À utiliser dans le cadre de l'enseignement de l'Éducation Physique et Sportive</p>
+    </footer>
+
+    <script>
+        // Éléments DOM
+        const startBtn = document.getElementById('startBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerValue = document.getElementById('timerValue');
+        const progressFill = document.getElementById('total-progress');
+        const progressPercentage = document.getElementById('progress-percentage');
+        
+        // Variables pour le minuteur
+        let timerInterval;
+        let seconds = 0;
+        let isRunning = false;
+        const totalSessionTime = 60 * 60; // 60 minutes en secondes
+        
+        // Phases avec leurs durées en secondes
+        const phases = [
+            { id: 'phase1', duration: 5 * 60, name: 'Accueil et mise en situation' },
+            { id: 'phase2', duration: 10 * 60, name: 'Échauffement' },
+            { id: 'phase3', duration: 30 * 60, name: 'Phase principale' },
+            { id: 'phase4', duration: 8 * 60, name: 'Retour au calme' },
+            { id: 'phase5', duration: 7 * 60, name: 'Évaluation et bilan' }
+        ];
+        
+        // État des critères d'évaluation
+        const criteriaState = {
+            rythme: 'en-cours',
+            respiration: 'en-cours',
+            consignes: 'en-cours',
+            cooperation: 'en-cours'
+        };
+        
+        // Démarrer ou arrêter le minuteur
+        startBtn.addEventListener('click', function() {
+            if (!isRunning) {
+                startTimer();
+                startBtn.innerHTML = '<i class="fas fa-pause"></i> Mettre en pause';
+                startBtn.style.backgroundColor = '#d32f2f';
+                timerDisplay.classList.add('timer-active');
+            } else {
+                pauseTimer();
+                startBtn.innerHTML = '<i class="fas fa-play"></i> Reprendre';
+                startBtn.style.backgroundColor = '#2c5aa0';
+                timerDisplay.classList.remove('timer-active');
+            }
+            isRunning = !isRunning;
+        });
+        
+        // Réinitialiser le minuteur
+        resetBtn.addEventListener('click', function() {
+            resetTimer();
+            resetCriteria();
+        });
+        
+        // Gestion des critères d'évaluation
+        document.querySelectorAll('.status-icon').forEach(icon => {
+            icon.addEventListener('click', function() {
+                const criterion = this.getAttribute('data-criterion');
+                const value = this.getAttribute('data-value');
+                
+                // Mettre à jour l'état
+                criteriaState[criterion] = value;
+                
+                // Mettre à jour l'affichage
+                updateCriteriaDisplay(criterion);
+            });
+        });
+        
+        // Fonctions pour le minuteur
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                seconds++;
+                updateTimerDisplay();
+                updateProgress();
+                updatePhaseIndicators();
+                
+                // Arrêter à la fin de la séance
+                if (seconds >= totalSessionTime) {
+                    clearInterval(timerInterval);
+                    startBtn.disabled = true;
+                    startBtn.innerHTML = '<i class="fas fa-check"></i> Séance terminée';
+                    startBtn.style.backgroundColor = '#4caf50';
+                    timerDisplay.classList.remove('timer-active');
+                    
+                    // Afficher une notification
+                    alert('La séance de course de durée est terminée !');
+                }
+            }, 1000);
+        }
+        
+        function pauseTimer() {
+            clearInterval(timerInterval);
+        }
+        
+        function resetTimer() {
+            clearInterval(timerInterval);
+            seconds = 0;
+            isRunning = false;
+            updateTimerDisplay();
+            updateProgress();
+            updatePhaseIndicators();
+            
+            startBtn.innerHTML = '<i class="fas fa-play"></i> Démarrer la séance';
+            startBtn.style.backgroundColor = '#2c5aa0';
+            startBtn.disabled = false;
+            timerDisplay.classList.remove('timer-active');
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            timerValue.textContent = `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function updateProgress() {
+            const percentage = Math.min(100, (seconds / totalSessionTime) * 100);
+            progressFill.style.width = `${percentage}%`;
+            progressPercentage.textContent = `${Math.round(percentage)}%`;
+        }
+        
+        function updatePhaseIndicators() {
+            let accumulatedTime = 0;
+            
+            phases.forEach(phase => {
+                const phaseElement = document.getElementById(phase.id);
+                const phasePercentage = Math.min(100, Math.max(0, (seconds - accumulatedTime) / phase.duration * 100));
+                
+                if (seconds >= accumulatedTime && seconds <= accumulatedTime + phase.duration) {
+                    phaseElement.style.width = `${phasePercentage}%`;
+                } else if (seconds > accumulatedTime + phase.duration) {
+                    phaseElement.style.width = '100%';
+                } else {
+                    phaseElement.style.width = '0%';
+                }
+                
+                accumulatedTime += phase.duration;
+            });
+        }
+        
+        // Fonctions pour les critères d'évaluation
+        function updateCriteriaDisplay(criterion) {
+            // Réinitialiser tous les états pour ce critère
+            document.querySelectorAll(`[data-criterion="${criterion}"]`).forEach(icon => {
+                icon.style.opacity = '0.3';
+                icon.style.transform = 'scale(0.8)';
+            });
+            
+            // Mettre en évidence l'état sélectionné
+            const selectedIcon = document.querySelector(`[data-criterion="${criterion}"][data-value="${criteriaState[criterion]}"]`);
+            if (selectedIcon) {
+                selectedIcon.style.opacity = '1';
+                selectedIcon.style.transform = 'scale(1.1)';
+            }
+        }
+        
+        function resetCriteria() {
+            // Réinitialiser tous les critères à "en-cours"
+            for (const criterion in criteriaState) {
+                criteriaState[criterion] = 'en-cours';
+                updateCriteriaDisplay(criterion);
+            }
+        }
+        
+        // Initialiser l'affichage
+        updateTimerDisplay();
+        updateProgress();
+        updatePhaseIndicators();
+        
+        // Initialiser l'affichage des critères
+        for (const criterion in criteriaState) {
+            updateCriteriaDisplay(criterion);
+        }
+        
+        // Animation d'entrée pour les cartes
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>
